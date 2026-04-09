@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.OrderMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="OrderResultMap" type="com.FoodOrder.model.Order">
+        <id property="orderId" column="order_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="kitchenId" column="kitchen_id"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="status" column="status"/>
+        <result property="orderedAt" column="ordered_at"/>
+        <result property="kitchenName" column="kitchen_name"/>
+    </resultMap>
+
+    <!-- INSERT -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO orders (user_id, total_amount, status)
+        VALUES (#{userId}, #{totalAmount}, #{status})
+    </insert>
+
+    <!-- findById -->
+    <select id="findById" resultMap="OrderResultMap">
+        SELECT o.order_id, o.user_id, o.kitchen_id, o.total_amount,
+        o.status, o.ordered_at, k.name AS kitchen_name
+        FROM orders o
+        LEFT JOIN kitchens k ON o.kitchen_id = k.kitchen_id
+        WHERE o.order_id = #{orderId}
+    </select>
+
+    <!-- findByUserId -->
+    <select id="findByUserId" resultMap="OrderResultMap">
+        SELECT o.order_id, o.user_id, o.kitchen_id, o.total_amount,
+        o.status, o.ordered_at, k.name AS kitchen_name
+        FROM orders o
+        LEFT JOIN kitchens k ON o.kitchen_id = k.kitchen_id
+        WHERE o.user_id = #{userId}
+        ORDER BY o.ordered_at DESC
+    </select>
+
+    <!-- findAll -->
+    <select id="findAll" resultMap="OrderResultMap">
+        SELECT o.order_id, o.user_id, o.kitchen_id, o.total_amount,
+        o.status, o.ordered_at, k.name AS kitchen_name
+        FROM orders o
+        LEFT JOIN kitchens k ON o.kitchen_id = k.kitchen_id
+        ORDER BY o.ordered_at DESC
+    </select>
+
+    <!-- updateStatus -->
+    <update id="updateStatus">
+        UPDATE orders
+        SET status = #{status}
+        WHERE order_id = #{orderId}
+    </update>
+
+    <!-- updateTotal -->
+    <update id="updateTotal">
+        UPDATE orders
+        SET total_amount = #{totalAmount}
+        WHERE order_id = #{orderId}
+    </update>
+
+    <!-- assignKitchen -->
+    <update id="assignKitchen">
+        UPDATE orders
+        SET kitchen_id = #{kitchenId},
+        status = 'ASSIGNED'
+        WHERE order_id = #{orderId}
+    </update>
+
+    <!-- existsById -->
+    <select id="existsById" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM orders
+        WHERE order_id = #{orderId}
+    </select>
+
+</mapper>

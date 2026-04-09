@@ -2,9 +2,10 @@ package com.FoodOrder.service;
 
 import com.FoodOrder.dto.request.LoginRequest;
 import com.FoodOrder.dto.response.LoginResponse;
-import com.FoodOrder.entity.User;
+import com.FoodOrder.model.User;
 import com.FoodOrder.exception.UnauthorizedException;
-import com.FoodOrder.repository.UserRepository;
+import com.FoodOrder.mapper.UserMapper;
+//import com.FoodOrder.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,7 +22,7 @@ import static org.mockito.Mockito.*;
 class AuthServiceTest {
 
     @Mock
-    private UserRepository userRepository;
+    private UserMapper userMapper;
 
     @InjectMocks
     private AuthService authService;
@@ -55,7 +56,7 @@ class AuthServiceTest {
 
     @Test
     void login_validNormalUser_returnsLoginResponse() {
-        when(userRepository.findByEmailAndPassword("vimal@food.com", "pass123"))
+        when(userMapper.findByEmailAndPassword("vimal@food.com", "pass123"))
                 .thenReturn(Optional.of(normalUser));
 
         LoginResponse response = authService.login(loginRequest);
@@ -73,7 +74,7 @@ class AuthServiceTest {
         adminRequest.setEmail("admin@food.com");
         adminRequest.setPassword("admin123");
 
-        when(userRepository.findByEmailAndPassword("admin@food.com", "admin123"))
+        when(userMapper.findByEmailAndPassword("admin@food.com", "admin123"))
                 .thenReturn(Optional.of(adminUser));
 
         LoginResponse response = authService.login(adminRequest);
@@ -86,18 +87,18 @@ class AuthServiceTest {
 
     @Test
     void login_validCredentials_repositoryCalledExactlyOnce() {
-        when(userRepository.findByEmailAndPassword("vimal@food.com", "pass123"))
+        when(userMapper.findByEmailAndPassword("vimal@food.com", "pass123"))
                 .thenReturn(Optional.of(normalUser));
 
         authService.login(loginRequest);
 
-        verify(userRepository, times(1))
+        verify(userMapper, times(1))
                 .findByEmailAndPassword("vimal@food.com", "pass123");
     }
 
     @Test
     void login_validUser_allResponseFieldsMapped() {
-        when(userRepository.findByEmailAndPassword("vimal@food.com", "pass123"))
+        when(userMapper.findByEmailAndPassword("vimal@food.com", "pass123"))
                 .thenReturn(Optional.of(normalUser));
 
         LoginResponse response = authService.login(loginRequest);
@@ -113,7 +114,7 @@ class AuthServiceTest {
 
     @Test
     void login_wrongPassword_throwsUnauthorizedException() {
-        when(userRepository.findByEmailAndPassword("vimal@food.com", "wrongpass"))
+        when(userMapper.findByEmailAndPassword("vimal@food.com", "wrongpass"))
                 .thenReturn(Optional.empty());
 
         loginRequest.setPassword("wrongpass");
@@ -126,7 +127,7 @@ class AuthServiceTest {
 
     @Test
     void login_wrongEmail_throwsUnauthorizedException() {
-        when(userRepository.findByEmailAndPassword("nobody@food.com", "pass123"))
+        when(userMapper.findByEmailAndPassword("nobody@food.com", "pass123"))
                 .thenReturn(Optional.empty());
 
         loginRequest.setEmail("nobody@food.com");
@@ -136,7 +137,7 @@ class AuthServiceTest {
 
     @Test
     void login_bothFieldsWrong_throwsUnauthorizedException() {
-        when(userRepository.findByEmailAndPassword("x@x.com", "xxxxx"))
+        when(userMapper.findByEmailAndPassword("x@x.com", "xxxxx"))
                 .thenReturn(Optional.empty());
 
         loginRequest.setEmail("x@x.com");
@@ -147,7 +148,7 @@ class AuthServiceTest {
 
     @Test
     void login_failure_repositoryStillCalledOnce() {
-        when(userRepository.findByEmailAndPassword("bad@food.com", "bad"))
+        when(userMapper.findByEmailAndPassword("bad@food.com", "bad"))
                 .thenReturn(Optional.empty());
 
         loginRequest.setEmail("bad@food.com");
@@ -155,6 +156,6 @@ class AuthServiceTest {
 
         assertThrows(UnauthorizedException.class, () -> authService.login(loginRequest));
 
-        verify(userRepository, times(1)).findByEmailAndPassword("bad@food.com", "bad");
+        verify(userMapper, times(1)).findByEmailAndPassword("bad@food.com", "bad");
     }
 }

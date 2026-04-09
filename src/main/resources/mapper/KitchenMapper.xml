@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.KitchenMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="KitchenResultMap" type="com.FoodOrder.model.Kitchen">
+        <id property="kitchenId" column="kitchen_id"/>
+        <result property="name" column="name"/>
+        <result property="isActive" column="is_active"/>
+    </resultMap>
+
+    <!-- findAll -->
+    <select id="findAll" resultMap="KitchenResultMap">
+        SELECT kitchen_id, name, is_active
+        FROM kitchens
+        ORDER BY kitchen_id
+    </select>
+
+    <!-- findById -->
+    <select id="findById" resultMap="KitchenResultMap">
+        SELECT kitchen_id, name, is_active
+        FROM kitchens
+        WHERE kitchen_id = #{kitchenId}
+    </select>
+
+    <!-- insert -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="kitchenId">
+        INSERT INTO kitchens (name, is_active)
+        VALUES (#{name}, #{isActive})
+    </insert>
+
+    <!-- update -->
+    <update id="update">
+        UPDATE kitchens
+        SET name = #{name},
+        is_active = #{isActive}
+        WHERE kitchen_id = #{kitchenId}
+    </update>
+
+    <!-- deleteById -->
+    <delete id="deleteById">
+        DELETE FROM kitchens
+        WHERE kitchen_id = #{kitchenId}
+    </delete>
+
+</mapper>

@@ -2,22 +2,24 @@ package com.FoodOrder.service;
 
 import com.FoodOrder.dto.request.LoginRequest;
 import com.FoodOrder.dto.response.LoginResponse;
-import com.FoodOrder.entity.User;
+//import com.FoodOrder.entity.User;
+import com.FoodOrder.model.User;
 import com.FoodOrder.exception.UnauthorizedException;
 import com.FoodOrder.repository.UserRepository;
+import com.FoodOrder.mapper.UserMapper;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
 
-    private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
-    public AuthService(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public AuthService(UserMapper userMapper) {
+        this.userMapper = userMapper;
     }
 
     public LoginResponse login(LoginRequest request) {
-        User user = userRepository
+        User user = userMapper
                 .findByEmailAndPassword(request.getEmail(), request.getPassword())
                 .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
 

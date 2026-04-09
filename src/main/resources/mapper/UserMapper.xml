@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.UserMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="UserResultMap" type="com.FoodOrder.model.User">
+        <id property="userId" column="user_id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="isAdmin" column="is_admin"/>
+    </resultMap>
+
+    <!-- findByEmailAndPassword -->
+    <select id="findByEmailAndPassword" resultMap="UserResultMap">
+        SELECT user_id, name, email, password, is_admin
+        FROM users
+        WHERE email = #{email}
+        AND password = #{password}
+    </select>
+
+    <!-- findById -->
+    <select id="findById" resultMap="UserResultMap">
+        SELECT user_id, name, email, password, is_admin
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- existsById -->
+    <select id="existsById" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+
+</mapper>

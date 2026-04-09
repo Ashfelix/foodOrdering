@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.FoodItemMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="FoodItemResultMap" type="com.FoodOrder.model.FoodItem">
+        <id property="itemId" column="item_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+    </resultMap>
+
+    <!-- findAllWithCategory -->
+    <select id="findAllWithCategory" resultMap="FoodItemResultMap">
+        SELECT fi.item_id, fi.category_id, fc.name AS category_name,
+        fi.name, fi.description, fi.price
+        FROM food_items fi
+        JOIN food_categories fc ON fi.category_id = fc.category_id
+        ORDER BY fi.item_id
+    </select>
+
+    <!-- findById -->
+    <select id="findById" resultMap="FoodItemResultMap">
+        SELECT item_id, category_id, name, description, price
+        FROM food_items
+        WHERE item_id = #{itemId}
+    </select>
+
+</mapper>

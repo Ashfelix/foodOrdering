@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.FoodCategoryMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="FoodCategoryResultMap" type="com.FoodOrder.model.FoodCategory">
+        <id property="categoryId" column="category_id"/>
+        <result property="name" column="name"/>
+    </resultMap>
+
+    <!-- findAll -->
+    <select id="findAll" resultMap="FoodCategoryResultMap">
+        SELECT category_id, name
+        FROM food_categories
+        ORDER BY category_id
+    </select>
+
+    <!-- findById -->
+    <select id="findById" resultMap="FoodCategoryResultMap">
+        SELECT category_id, name
+        FROM food_categories
+        WHERE category_id = #{categoryId}
+    </select>
+
+    <!-- insert -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="categoryId">
+        INSERT INTO food_categories (name)
+        VALUES (#{name})
+    </insert>
+
+    <!-- update -->
+    <update id="update">
+        UPDATE food_categories
+        SET name = #{name}
+        WHERE category_id = #{categoryId}
+    </update>
+
+    <!-- deleteById -->
+    <delete id="deleteById">
+        DELETE FROM food_categories
+        WHERE category_id = #{categoryId}
+    </delete>
+
+</mapper>

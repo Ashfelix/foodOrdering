@@ -1,8 +1,9 @@
 package com.FoodOrder.service;
 
 import com.FoodOrder.dto.response.MenuItemResponse;
-import com.FoodOrder.entity.FoodCategory;
-import com.FoodOrder.entity.FoodItem;
+import com.FoodOrder.model.FoodCategory;
+import com.FoodOrder.model.FoodItem;
+import com.FoodOrder.mapper.FoodItemMapper;
 import com.FoodOrder.repository.FoodItemRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,7 +23,7 @@ import static org.mockito.Mockito.*;
 class MenuServiceTest {
 
     @Mock
-    private FoodItemRepository foodItemRepository;
+    private FoodItemMapper foodItemMapper;
 
     @InjectMocks
     private MenuService menuService;
@@ -44,14 +45,14 @@ class MenuServiceTest {
 
         chickenBiryani = new FoodItem();
         chickenBiryani.setItemId(1L);
-        chickenBiryani.setCategory(biryaniCategory);
+        //chickenBiryani.setCategory(biryaniCategory);
         chickenBiryani.setName("Chicken Biryani");
         chickenBiryani.setDescription("Hyderabadi style biryani");
         chickenBiryani.setPrice(new BigDecimal("180.00"));
 
         margherita = new FoodItem();
         margherita.setItemId(2L);
-        margherita.setCategory(pizzaCategory);
+        //margherita.setCategory(pizzaCategory);
         margherita.setName("Margherita Pizza");
         margherita.setDescription("Classic cheese pizza");
         margherita.setPrice(new BigDecimal("250.00"));
@@ -61,7 +62,7 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_itemsExist_returnsListOfResponses() {
-        when(foodItemRepository.findAllWithCategory())
+        when(foodItemMapper.findAllWithCategory())
                 .thenReturn(List.of(chickenBiryani, margherita));
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
@@ -72,7 +73,7 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_firstItem_allFieldsMappedCorrectly() {
-        when(foodItemRepository.findAllWithCategory())
+        when(foodItemMapper.findAllWithCategory())
                 .thenReturn(List.of(chickenBiryani));
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
@@ -88,7 +89,7 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_multipleItems_categoryNameMappedPerItem() {
-        when(foodItemRepository.findAllWithCategory())
+        when(foodItemMapper.findAllWithCategory())
                 .thenReturn(List.of(chickenBiryani, margherita));
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
@@ -99,16 +100,16 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_repositoryCalledExactlyOnce() {
-        when(foodItemRepository.findAllWithCategory()).thenReturn(List.of(chickenBiryani));
+        when(foodItemMapper.findAllWithCategory()).thenReturn(List.of(chickenBiryani));
 
         menuService.getAllMenuItems();
 
-        verify(foodItemRepository, times(1)).findAllWithCategory();
+        verify(foodItemMapper, times(1)).findAllWithCategory();
     }
 
     @Test
     void getAllMenuItems_itemsExist_pricesCorrect() {
-        when(foodItemRepository.findAllWithCategory())
+        when(foodItemMapper.findAllWithCategory())
                 .thenReturn(List.of(chickenBiryani, margherita));
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
@@ -121,7 +122,7 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_noItemsInDb_returnsEmptyList() {
-        when(foodItemRepository.findAllWithCategory()).thenReturn(Collections.emptyList());
+        when(foodItemMapper.findAllWithCategory()).thenReturn(Collections.emptyList());
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
 
@@ -131,16 +132,16 @@ class MenuServiceTest {
 
     @Test
     void getAllMenuItems_emptyDb_repositoryStillCalled() {
-        when(foodItemRepository.findAllWithCategory()).thenReturn(Collections.emptyList());
+        when(foodItemMapper.findAllWithCategory()).thenReturn(Collections.emptyList());
 
         menuService.getAllMenuItems();
 
-        verify(foodItemRepository, times(1)).findAllWithCategory();
+        verify(foodItemMapper, times(1)).findAllWithCategory();
     }
 
     @Test
     void getAllMenuItems_singleItem_listHasSizeOne() {
-        when(foodItemRepository.findAllWithCategory()).thenReturn(List.of(chickenBiryani));
+        when(foodItemMapper.findAllWithCategory()).thenReturn(List.of(chickenBiryani));
 
         List<MenuItemResponse> result = menuService.getAllMenuItems();
 

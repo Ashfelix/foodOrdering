@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.FoodOrder.mapper.OrderItemMapper">
+
+    <!-- Result Mapping -->
+    <resultMap id="OrderItemResultMap" type="com.FoodOrder.model.OrderItem">
+        <id property="orderItemId" column="order_item_id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="itemId" column="item_id"/>
+        <result property="itemName" column="item_name"/>
+        <result property="quantity" column="quantity"/>
+        <result property="lineTotal" column="line_total"/>
+    </resultMap>
+
+    <!-- INSERT -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="orderItemId">
+        INSERT INTO order_items (order_id, item_id, quantity, line_total)
+        VALUES (#{orderId}, #{itemId}, #{quantity}, #{lineTotal})
+    </insert>
+
+    <!-- findByOrderId -->
+    <select id="findByOrderId" resultMap="OrderItemResultMap">
+        SELECT oi.order_item_id, oi.order_id, oi.item_id,
+        fi.name AS item_name, oi.quantity, oi.line_total
+        FROM order_items oi
+        JOIN food_items fi ON oi.item_id = fi.item_id
+        WHERE oi.order_id = #{orderId}
+    </select>
+
+</mapper>
