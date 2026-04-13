@@ -18,9 +18,7 @@ import com.FoodOrder.model.Order;
 import com.FoodOrder.model.OrderItem;
 import com.FoodOrder.model.User;
 import com.FoodOrder.exception.ResourceNotFoundException;
-import com.FoodOrder.repository.FoodItemRepository;
-import com.FoodOrder.repository.OrderRepository;
-import com.FoodOrder.repository.UserRepository;
+
 import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

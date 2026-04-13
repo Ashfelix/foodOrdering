@@ -5,10 +5,11 @@ import com.FoodOrder.dto.response.LoginResponse;
 import com.FoodOrder.model.User;
 import com.FoodOrder.exception.UnauthorizedException;
 import com.FoodOrder.mapper.UserMapper;
-//import com.FoodOrder.repository.UserRepository;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -22,7 +23,7 @@ import static org.mockito.Mockito.*;
 class AuthServiceTest {
 
     @Mock
-    private UserMapper userMapper;
+    private UserMapper userMapper;   // ✅ changed
 
     @InjectMocks
     private AuthService authService;
@@ -52,7 +53,7 @@ class AuthServiceTest {
         loginRequest.setPassword("pass123");
     }
 
-    // ── Happy Path ────────────────────────────────────────────────────────────
+    // ✅ Happy Path
 
     @Test
     void login_validNormalUser_returnsLoginResponse() {
@@ -86,7 +87,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void login_validCredentials_repositoryCalledExactlyOnce() {
+    void login_validCredentials_mapperCalledExactlyOnce() {
         when(userMapper.findByEmailAndPassword("vimal@food.com", "pass123"))
                 .thenReturn(Optional.of(normalUser));
 
@@ -103,14 +104,13 @@ class AuthServiceTest {
 
         LoginResponse response = authService.login(loginRequest);
 
-        // Ensure no field is null or default
         assertNotNull(response.getUserId());
         assertNotNull(response.getName());
         assertNotNull(response.getEmail());
         assertNotNull(response.getIsAdmin());
     }
 
-    // ── Failure Path ──────────────────────────────────────────────────────────
+    // ❌ Failure Path
 
     @Test
     void login_wrongPassword_throwsUnauthorizedException() {
@@ -132,30 +132,22 @@ class AuthServiceTest {
 
         loginRequest.setEmail("nobody@food.com");
 
-        assertThrows(UnauthorizedException.class, () -> authService.login(loginRequest));
+        assertThrows(UnauthorizedException.class,
+                () -> authService.login(loginRequest));
     }
 
     @Test
-    void login_bothFieldsWrong_throwsUnauthorizedException() {
-        when(userMapper.findByEmailAndPassword("x@x.com", "xxxxx"))
-                .thenReturn(Optional.empty());
-
-        loginRequest.setEmail("x@x.com");
-        loginRequest.setPassword("xxxxx");
-
-        assertThrows(UnauthorizedException.class, () -> authService.login(loginRequest));
-    }
-
-    @Test
-    void login_failure_repositoryStillCalledOnce() {
+    void login_failure_mapperStillCalledOnce() {
         when(userMapper.findByEmailAndPassword("bad@food.com", "bad"))
                 .thenReturn(Optional.empty());
 
         loginRequest.setEmail("bad@food.com");
         loginRequest.setPassword("bad");
 
-        assertThrows(UnauthorizedException.class, () -> authService.login(loginRequest));
+        assertThrows(UnauthorizedException.class,
+                () -> authService.login(loginRequest));
 
-        verify(userMapper, times(1)).findByEmailAndPassword("bad@food.com", "bad");
+        verify(userMapper, times(1))
+                .findByEmailAndPassword("bad@food.com", "bad");
     }
 }

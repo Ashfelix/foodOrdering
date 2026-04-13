@@ -5,7 +5,7 @@ import com.FoodOrder.dto.response.LoginResponse;
 //import com.FoodOrder.entity.User;
 import com.FoodOrder.model.User;
 import com.FoodOrder.exception.UnauthorizedException;
-import com.FoodOrder.repository.UserRepository;
+
 import com.FoodOrder.mapper.UserMapper;
 import org.springframework.stereotype.Service;
 

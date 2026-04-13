@@ -1,6 +1,4 @@
-package com.FoodOrder.controller;
-
-import com.FoodOrder.controllers.MenuController;
+package com.FoodOrder.controllers;
 import com.FoodOrder.dto.response.MenuItemResponse;
 import com.FoodOrder.exception.GlobalExceptionHandler;
 import com.FoodOrder.service.MenuService;

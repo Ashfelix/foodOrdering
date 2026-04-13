@@ -1,9 +1,7 @@
-package com.FoodOrder.controller;
+package com.FoodOrder.controllers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import com.FoodOrder.dto.response.OrderResponse;
-import com.FoodOrder.controllers.OrderController;
 import com.FoodOrder.dto.request.PlaceOrderRequest;
 import com.FoodOrder.dto.response.PlaceOrderResponse;
 import com.FoodOrder.exception.GlobalExceptionHandler;
@@ -52,9 +50,8 @@ class OrderControllerTest {
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
         objectMapper = new ObjectMapper();
-        objectMapper.findAndRegisterModules(); // needed for LocalDateTime serialization
+        objectMapper.findAndRegisterModules();
 
-        // Standard valid request
         PlaceOrderRequest.OrderItemRequest item1 = new PlaceOrderRequest.OrderItemRequest();
         item1.setItemId(1L);
         item1.setQuantity(2);
@@ -67,13 +64,11 @@ class OrderControllerTest {
         validOrderRequest.setUserId(1L);
         validOrderRequest.setItems(List.of(item1, item2));
 
-        // Standard place order response
         placeOrderResponse = new PlaceOrderResponse();
         placeOrderResponse.setOrderId(1L);
         placeOrderResponse.setMessage("Order placed successfully");
         placeOrderResponse.setTotalAmount(new BigDecimal("420.00"));
 
-        // Standard order history response
         OrderResponse.OrderItemResponse itemResp1 = new OrderResponse.OrderItemResponse();
         itemResp1.setName("Chicken Biryani");
         itemResp1.setQuantity(2);
@@ -150,7 +145,8 @@ class OrderControllerTest {
 
     @Test
     void placeOrder_userNotFound_returns404() throws Exception {
-        when(orderService.placeOrder(any())).thenThrow(new ResourceNotFoundException("User not found with id: 999"));
+        when(orderService.placeOrder(any()))
+                .thenThrow(new ResourceNotFoundException("User not found with id: 999"));
 
         validOrderRequest.setUserId(999L);
 
